@@ -1,0 +1,674 @@
+import React from 'react';
+import { motion } from 'motion/react';
+import { Link } from 'react-router-dom';
+import { 
+  Zap, 
+  Smartphone, 
+  ShieldCheck, 
+  BarChart3, 
+  Share2, 
+  ArrowRight,
+  ChevronRight,
+  Linkedin,
+  Globe,
+  MapPin,
+  Wifi,
+  Signal,
+  Battery,
+  Mail,
+  Briefcase,
+  Key,
+  RefreshCw,
+  Palette,
+  Lightbulb,
+  DollarSign,
+  QrCode,
+  Files,
+  Cpu,
+  Target,
+  Users,
+  Utensils,
+  Home as HomeIcon,
+  MousePointer2,
+  CheckCircle2,
+  Stethoscope
+} from 'lucide-react';
+
+const TechWeb: React.FC = () => {
+  const canvasRef = React.useRef<HTMLCanvasElement>(null);
+
+  React.useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let animationFrameId: number;
+    let particles: Particle[] = [];
+    const particleCount = 60;
+    const connectionDistance = 150;
+    const mouse = { x: -100, y: -100 };
+
+    class Particle {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      size: number;
+      color: string;
+
+      constructor(width: number, height: number) {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
+        this.size = Math.random() * 2 + 1;
+        this.color = Math.random() > 0.5 ? '#facc15' : '#ffffff'; // Yellow-400 or White
+      }
+
+      update(width: number, height: number) {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+
+        // Interaction with mouse
+        const dx = mouse.x - this.x;
+        const dy = mouse.y - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 100) {
+          this.x -= dx * 0.01;
+          this.y -= dy * 0.01;
+        }
+      }
+
+      draw() {
+        if (!ctx) return;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+    }
+
+    const init = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      particles = [];
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle(canvas.width, canvas.height));
+      }
+    };
+
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      particles.forEach((p, i) => {
+        p.update(canvas.width, canvas.height);
+        p.draw();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < connectionDistance) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            const opacity = 1 - dist / connectionDistance;
+            ctx.strokeStyle = `rgba(250, 204, 21, ${opacity * 0.2})`; // Yellow with fade
+            ctx.stroke();
+          }
+        }
+      });
+
+      animationFrameId = requestAnimationFrame(animate);
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    };
+
+    const handleResize = () => {
+      init();
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('resize', handleResize);
+    init();
+    animate();
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  return (
+    <canvas 
+      ref={canvasRef} 
+      className="absolute inset-0 pointer-events-none opacity-40 z-0"
+    />
+  );
+};
+
+const Home: React.FC = () => {
+  return (
+    <div className="min-h-screen bg-black text-white font-sans selection:bg-yellow-400 selection:text-black">
+      {/* Navbar */}
+      <nav className="fixed top-0 w-full z-50 bg-black/50 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <img src="https://i.ibb.co/zWKnJsFS/Tap-Nix-Logo-2.png" alt="TapNix Logo" className="w-10 h-10 object-contain" />
+            <span className="text-2xl font-bold tracking-tighter">Tap<span className="text-yellow-400">Nix</span></span>
+          </div>
+          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-white/70">
+            <a href="#features" className="hover:text-yellow-400 transition-colors">Features</a>
+            <a href="#how-it-works" className="hover:text-yellow-400 transition-colors">Process</a>
+            <Link to="/auth" className="px-5 py-2.5 bg-white text-black rounded-full hover:bg-yellow-400 transition-all font-bold">
+              Create your Digital Card here
+            </Link>
+          </div>
+          <Link to="/auth" className="md:hidden p-2 text-yellow-400">
+             <Smartphone />
+          </Link>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative pt-40 pb-20 px-6 overflow-hidden">
+        {/* Tech Web Background */}
+        <TechWeb />
+        
+        {/* Background Logo with overlay for visibility */}
+        <div className="absolute inset-x-0 inset-y-0 z-0 flex items-center justify-center pointer-events-none overflow-hidden select-none">
+            <img 
+               src="https://i.ibb.co/vv4pCsm7/Tap-Nix-Business-Card-1.png" 
+               alt="TapNix Logo Background" 
+               className="w-screen min-w-full h-auto opacity-5 grayscale brightness-125 scale-110 object-contain transition-all translate-y-24" 
+            />
+         </div>
+        
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-yellow-500/10 via-transparent to-transparent opacity-50 pointer-events-none"></div>
+        <div className="max-w-7xl mx-auto text-center relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <span className="inline-block py-1.5 px-4 rounded-full bg-yellow-400/10 border border-yellow-400/20 text-yellow-400 text-sm font-bold mb-6">
+              Networking 2.0 is here
+            </span>
+            <h1 className="text-5xl md:text-8xl font-black tracking-tight leading-[1] mb-8 drop-shadow-2xl">
+              Business networking <br className="hidden md:block" />
+              meets <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-200">innovation.</span>
+            </h1>
+            <div className="bg-black/40 backdrop-blur-sm p-6 rounded-3xl max-w-2xl mx-auto mb-10 border border-white/5">
+              <p className="text-lg md:text-xl text-white/70 leading-relaxed font-medium">
+                Ditch the paper legacy. Tap<span className="text-yellow-400">Nix</span> empowers professionals with NFC technology to share expertise, track engagement, and build lasting connections in one tap.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
+              <Link to="/auth" className="group flex items-center gap-2 w-full sm:w-auto px-8 py-5 bg-yellow-400 text-black text-lg font-black rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-xl shadow-yellow-400/20">
+                Get Started Now
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <a href="#features" className="w-full sm:w-auto px-8 py-5 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-all font-bold flex items-center justify-center gap-2">
+                Learn More
+              </a>
+            </div>
+
+            {/* iPhone 16 Pro Mockup Showcase */}
+            <motion.div 
+               initial={{ opacity: 0, y: 40 }}
+               animate={{ opacity: 1, y: 0 }}
+               transition={{ delay: 0.4, duration: 0.8 }}
+               className="relative max-w-[280px] mx-auto mt-20"
+            >
+               {/* Glow effect behind the phone */}
+               <div className="absolute -inset-4 bg-yellow-400/20 blur-3xl opacity-50 rounded-full animate-pulse"></div>
+               
+               {/* iPhone 16 Pro Frame */}
+               <div className="relative z-10 w-full aspect-[9/19.5] bg-zinc-950 rounded-[3rem] p-1.5 shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_0_0_4px_rgba(255,255,255,0.05),0_20px_50px_-10px_rgba(0,0,0,0.8)] border-[1.5px] border-zinc-800 ring-1 ring-white/10">
+                  {/* Dynamic Island */}
+                  <div className="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-6 bg-black rounded-full z-30 flex items-center justify-around px-2 shadow-inner border border-white/5">
+                     <div className="w-1.5 h-1.5 rounded-full bg-blue-500/20"></div>
+                     <div className="w-8 h-px bg-zinc-800 rounded-full"></div>
+                  </div>
+                  
+                  {/* Screen Content */}
+                  <div className="w-full h-full bg-white rounded-[2.5rem] overflow-hidden flex flex-col relative text-gray-900 border-[6px] border-zinc-950">
+                     {/* iPhone Status Bar */}
+                     <div className="absolute top-0 left-0 right-0 h-10 z-40 flex items-center justify-between px-8 text-black pointer-events-none">
+                        <span className="text-[10px] font-bold">9:41</span>
+                        <div className="flex items-center gap-1">
+                           <Signal size={10} strokeWidth={3} />
+                           <Wifi size={10} strokeWidth={3} />
+                           <div className="relative w-5 h-2.5 border-[1.5px] border-black rounded-[3px] flex items-center px-[1px]">
+                              <div className="h-full w-[80%] bg-black rounded-[1px]"></div>
+                              <div className="absolute -right-[3px] w-[2px] h-[3px] bg-black rounded-r-full"></div>
+                           </div>
+                        </div>
+                     </div>
+
+                     {/* Inner Card Content - Pixel perfect replica of user-provided HTML */}
+                     <div className="w-full h-full overflow-y-auto overflow-x-hidden scrollbar-hide bg-white relative">
+                        {/* Graph Pattern Background (from HTML snippet) */}
+                        <div className="absolute inset-0 z-0 opacity-40 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] bg-[size:20px_20px]"></div>
+
+                        {/* Top Logo Area (absolute to be behind) */}
+                        <div className="absolute top-7 left-0 right-0 h-36 bg-white z-10 overflow-hidden border-b border-gray-50">
+                           <img 
+                              src="https://i.ibb.co/4ZdXW4dG/Tap-Nix-Business-Card-2.png" 
+                              alt="Company Logo" 
+                              className="w-full h-full object-cover"
+                           />
+                        </div>
+
+                        {/* Centered Watermark Logo (Tap-Nix-Business-Card-2.png from HTML) */}
+                        <div className="absolute inset-0 z-10 pointer-events-none flex justify-center items-center" style={{ top: '25%' }}>
+                            <img 
+                                src="https://i.ibb.co/4ZdXW4dG/Tap-Nix-Business-Card-2.png" 
+                                alt="Watermark" 
+                                className="w-full h-auto object-contain opacity-[0.005] grayscale" 
+                            />
+                        </div>
+
+                        {/* Relative Content z-20 - Increased padding to account for absolute header */}
+                        <div className="relative z-20 pt-32 px-3 pb-8 text-center">
+                           <div className="relative w-16 h-16 mx-auto rounded-full border-4 border-white shadow-xl overflow-hidden bg-white mb-2">
+                              <img 
+                                 src="https://i.ibb.co/YFBz7qtt/Tap-Nix-Logo.png" 
+                                 alt="Profile" 
+                                 className="w-full h-full object-cover" 
+                              />
+                           </div>
+                           
+                           <h4 className="text-base font-extrabold text-gray-900 mb-0.5">Sofonias Genanaw</h4>
+                           
+                           <div className="flex items-center justify-center gap-1 flex-wrap mb-1">
+                              <span className="text-black font-bold text-[9px]">Tap<span className="text-yellow-500">Nix</span></span>
+                              <span className="text-gray-300 font-bold">•</span>
+                              <span className="text-gray-600 font-semibold text-[8px]">Sales & Marketing Manager</span>
+                           </div>
+
+                           <p className="text-gray-400 text-[7px] font-medium leading-tight mb-3 px-2">One Tap. Done. Networking reinvented for the digital age.</p>
+
+                           {/* Social Links (Bubbles) */}
+                           <div className="flex justify-center gap-1.5 mb-3">
+                              <div className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center shadow-sm text-gray-700">
+                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3"><path d="m7 19 1.1-3.2A7 7 0 1 1 12 19a7 7 0 0 1-2.7-.5L7 19Z"></path><path d="M10.4 9.7c.2-.3.6-.3.8-.1l.9 1c.2.2.2.5.1.8l-.5.6c.5 1 1.2 1.7 2.2 2.2l.6-.5c.3-.1.6-.1.8.1l1 .9c.2.2.2.6-.1.8-.7.6-1.7.8-2.5.5-2.4-.8-4.3-2.7-5.1-5.1-.3-.8-.1-1.8.5-2.5Z"></path></svg>
+                              </div>
+                              <div className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center shadow-sm text-gray-700">
+                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3"><path d="M21 3 10 14"></path><path d="m21 3-7 18-4.5-6.5L3 10l18-7Z"></path></svg>
+                              </div>
+                              <div className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center shadow-sm text-gray-700">
+                                 <Linkedin size={12} />
+                              </div>
+                           </div>
+
+                           {/* Phone Button */}
+                           <div className="bg-black text-white py-1.5 rounded-lg text-[8px] font-bold flex items-center justify-center gap-1 mb-2 shadow-md">
+                              <Smartphone size={9} /> Call: +251920508303
+                           </div>
+
+                           {/* Email Buttons */}
+                           <div className="space-y-1.5 mb-3">
+                              <a href="mailto:info@tapnix.com" className="bg-black text-white py-1.5 rounded-lg text-[7px] font-bold flex items-center justify-center gap-1 shadow-md">
+                                 <Mail size={9} /> info@tapnix.com
+                              </a>
+                              <a href="mailto:Sofoniasgenanaw12@gmail.com" className="bg-black text-white py-1.5 rounded-lg text-[7px] font-bold flex items-center justify-center gap-1 shadow-md">
+                                 <Mail size={9} /> Sofoniasgenanaw12@gmail.com
+                              </a>
+                           </div>
+
+                           {/* Grid Buttons */}
+                           <div className="grid grid-cols-2 gap-1 mb-1">
+                              <div className="bg-gray-100 text-gray-800 p-2 rounded-lg text-[7px] font-bold flex items-center justify-center gap-1 shadow-sm">
+                                 <Globe size={9} /> Website
+                              </div>
+                              <div className="bg-gray-100 text-gray-800 p-2 rounded-lg text-[7px] font-bold flex items-center justify-center gap-1 shadow-sm">
+                                 <MapPin size={9} /> Location
+                              </div>
+                           </div>
+                           <div className="w-full bg-gray-100 text-gray-800 p-2 rounded-lg text-[7px] font-bold flex items-center justify-center gap-1 shadow-sm mb-4">
+                               <Briefcase size={9} /> Portfolio
+                           </div>
+
+                           {/* Action Buttons (Download, VCF, QR) */}
+                           <div className="space-y-1.5">
+                              <div className="w-full py-2 bg-black text-white font-bold rounded-lg text-[7px] uppercase tracking-widest shadow-md">
+                                 Download Card Image
+                              </div>
+                              <div className="w-full py-2 bg-black text-white font-bold rounded-lg text-[7px] uppercase tracking-widest shadow-md">
+                                 Add to Contacts
+                              </div>
+                              <div className="w-full py-2 bg-gray-100 text-gray-800 font-bold rounded-lg text-[7px] uppercase tracking-widest">
+                                 View QR Code
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+               {/* Side Buttons Decor */}
+               <div className="absolute top-24 -right-1 w-1 h-8 bg-zinc-800 rounded-l-sm border-r border-white/5"></div>
+               <div className="absolute top-36 -right-1 w-1 h-6 bg-zinc-800 rounded-l-sm border-r border-white/5"></div>
+               <div className="absolute top-24 -left-1 w-1 h-12 bg-zinc-800 rounded-r-sm border-l border-white/5"></div>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Process Section */}
+      <section id="how-it-works" className="py-24 px-6 border-t border-white/5 bg-black/50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-6xl font-black mb-6"
+            >
+              The <span className="text-yellow-400">Process</span>
+            </motion.h2>
+            <p className="text-white/40 text-lg font-medium">Three simple steps to revolutionize your networking.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+            {/* Connecting Lines for Desktop */}
+            <div className="hidden md:block absolute top-20 left-[20%] right-[20%] h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent"></div>
+            
+            <ProcessStep 
+              number="01"
+              icon={<Users className="w-8 h-8" />}
+              title="Sign Up Account"
+              description="Create your secure profile in seconds. Your journey to digital connectivity begins with a single tap."
+              delay={0.1}
+            />
+            <ProcessStep 
+              number="02"
+              icon={<Palette className="w-8 h-8" />}
+              title="Create Digital Card"
+              description="Design your professional identity. Add links, social media, and portfolio to your personalized landing page."
+              delay={0.2}
+            />
+            <ProcessStep 
+              number="03"
+              icon={<img src="https://i.ibb.co/zWKnJsFS/Tap-Nix-Logo-2.png" alt="TapNix" className="w-8 h-8 object-contain" />}
+              title="Share & Order"
+              description={<>Share your link instantly, or order your laser-etched physical Tap<span className="text-yellow-400">Nix</span> NFC card for the premium experience.</>}
+              delay={0.3}
+              isLast
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Feature Grid */}
+      <section id="features" className="py-24 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <FeatureCard 
+              icon={<Smartphone className="w-8 h-8"/>}
+              title="Touch-to-Connect"
+              description="NFC technology ensures your digital card is instantly delivered to any smartphone. No app required."
+            />
+            <FeatureCard 
+              icon={<ShieldCheck className="w-8 h-8"/>}
+              title="Secure & Reliable"
+              description="Your professional data is protected with enterprise-grade security. You control what you share."
+            />
+            <FeatureCard 
+              icon={<BarChart3 className="w-8 h-8"/>}
+              title="Real-time Analytics"
+              description="Track views, button clicks, and social engagement. Understand your networking impact like never before."
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* NFC Explanation Section */}
+      <section className="py-24 px-6 bg-zinc-950">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-6xl font-black mb-6"
+            >
+              What is an <span className="text-yellow-400">NFC Card?</span>
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-white/60 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed"
+            >
+              An NFC card (Near Field Communication card) is essentially a smart business or marketing card that can instantly share digital content when tapped on a smartphone.
+            </motion.p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <CategoryCard 
+              icon={<Key className="w-6 h-6 text-yellow-400" />}
+              title="Core Features"
+              items={[
+                { label: "Tap-to-share technology", detail: "Just tap the card on a phone and it opens a link (no app needed)." },
+                { label: "No battery required", detail: "Works using NFC chips powered by the phone itself." },
+                { label: "Universal compatibility", detail: "Works with most modern Android and iPhone devices." }
+              ]}
+            />
+            
+            <CategoryCard 
+              icon={<Briefcase className="w-6 h-6 text-yellow-400" />}
+              title="Business & Marketing"
+              items={[
+                { label: "Digital business card", detail: "Share contact details, company profile, social media, and links instantly." },
+                { label: "Custom landing page", detail: "Direct users to a personalized page (portfolio, website, offer page, etc.)." },
+                { label: "Lead generation", detail: "Capture customer info (name, phone, email) directly." },
+                { label: "Analytics tracking", detail: "Track how many taps, location insights, and engagement." }
+              ]}
+            />
+
+            <CategoryCard 
+              icon={<RefreshCw className="w-6 h-6 text-yellow-400" />}
+              title="Editable & Dynamic"
+              items={[
+                { label: "Update anytime", detail: "Change the link/content without changing the physical card." },
+                { label: "Multi-link support", detail: "One tap can show multiple links (like Linktree-style pages)." }
+              ]}
+            />
+
+            <CategoryCard 
+              icon={<Palette className="w-6 h-6 text-yellow-400" />}
+              title="Branding & Design"
+              items={[
+                { label: "Fully customizable design", detail: "Logo, colors, QR code, and premium finishes." },
+                { label: "QR code backup", detail: "Works even if NFC is off—scan instead." }
+              ]}
+            />
+
+            <CategoryCard 
+              icon={<Lightbulb className="w-6 h-6 text-yellow-400" />}
+              title="Advanced Features"
+              items={[
+                { label: "Integration with CRM tools", detail: "Sync leads with systems like HubSpot or others." },
+                { label: "File sharing", detail: "Share PDFs, videos, catalogs, or presentations." },
+                { label: "Social media integration", detail: "Direct links to Instagram, LinkedIn, etc." }
+              ]}
+            />
+
+            <CategoryCard 
+              icon={<DollarSign className="w-6 h-6 text-yellow-400" />}
+              title="Efficiency"
+              items={[
+                { label: "One-time purchase", detail: "No need to reprint cards." },
+                { label: "Eco-friendly", detail: "Reduces paper waste." }
+              ]}
+            />
+          </div>
+
+          <div className="mt-20 p-10 bg-zinc-900 border border-white/5 rounded-[3rem]">
+            <h3 className="text-3xl font-black mb-10 flex items-center gap-4">
+              <Zap className="text-yellow-400 fill-current" size={32} />
+              Use Cases
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+              {[
+                { label: "Sales Teams", icon: <Target className="opacity-50" size={20} /> },
+                { label: "Networking", icon: <Share2 className="opacity-50" size={20} /> },
+                { label: "Restaurants (Menu, Rating, Feedback)", icon: <Utensils className="opacity-50" size={20} /> },
+                { label: "Real Estate", icon: <HomeIcon className="opacity-50" size={20} /> },
+                { label: "Dental Clinics & Hospitals", icon: <Stethoscope className="opacity-50" size={20} /> },
+                { label: "Marketers", icon: <MousePointer2 className="opacity-50" size={20} /> }
+              ].map((useCase, idx) => (
+                <a href="#order-section" key={idx}>
+                  <motion.div 
+                    whileHover={{ scale: 1.05 }}
+                    className="p-6 bg-black/40 h-full rounded-2xl border border-white/5 flex flex-col items-center gap-3 text-center transition-all hover:border-yellow-400/30 cursor-pointer"
+                  >
+                    <div className="text-yellow-400 mb-2">{useCase.icon}</div>
+                    <span className="font-bold text-sm">{useCase.label}</span>
+                  </motion.div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* NFC Ordering CTA */}
+      <section id="order-section" className="py-24 px-6 bg-gradient-to-b from-black to-zinc-900 border-y border-white/5">
+        <div className="max-w-5xl mx-auto bg-zinc-800/50 rounded-[3rem] p-8 md:p-16 border border-white/10 flex flex-col md:flex-row items-center gap-12 text-center md:text-left">
+          <div className="flex-1">
+            <h2 className="text-3xl md:text-5xl font-black mb-6">Order your custom <br /> premium NFC card.</h2>
+            <p className="text-white/60 text-lg mb-8 leading-relaxed">
+              Elevate your presence with a physical card crafted for excellence. Custom branding options available to match your unique professional identity.
+            </p>
+            <a 
+              href="https://wa.me/251920508303?text=Hello TapNix, I want to order my custom NFC business card."
+              target="_blank"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-yellow-400 text-black font-black rounded-2xl hover:scale-105 transition-all"
+            >
+              Order via WhatsApp
+              <ChevronRight className="w-5 h-5" />
+            </a>
+          </div>
+          <div className="w-full md:w-80 h-96 relative group">
+            <div className="absolute inset-0 bg-yellow-400 rounded-3xl blur-2xl opacity-10 group-hover:opacity-20 transition-opacity"></div>
+            <div className="w-full h-full bg-zinc-900 rounded-3xl border border-white/10 overflow-hidden flex flex-col p-6 shadow-2xl relative">
+              <div className="flex justify-between items-start">
+                 <Zap className="text-yellow-400" />
+                 <div className="flex flex-col items-end">
+                    <div className="w-10 h-6 bg-zinc-700 rounded mb-2"></div>
+                    <div className="w-8 h-1 bg-zinc-800 rounded"></div>
+                 </div>
+              </div>
+              <div className="mt-auto">
+                 <div className="w-1/2 h-4 bg-zinc-800 rounded mb-4"></div>
+                 <div className="w-3/4 h-2 bg-zinc-700/50 rounded mb-2"></div>
+                 <div className="w-2/3 h-2 bg-zinc-700/50 rounded"></div>
+              </div>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+                 <div className="w-16 h-16 rounded-full border-2 border-yellow-400/20 flex items-center justify-center animate-ping">
+                    <div className="w-4 h-4 bg-yellow-400 rounded-full"></div>
+                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 px-6 border-t border-white/5 opacity-50">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+          <p className="text-sm font-medium">© 2026 Tap<span className="text-yellow-400">Nix</span>. All rights reserved.</p>
+          <div className="flex gap-8 text-sm font-bold uppercase tracking-widest text-yellow-400">
+             <a href="#">Terms</a>
+             <a href="#">Privacy</a>
+             <a href="#">Ethiopia</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+const FeatureCard: React.FC<{ icon: React.ReactNode; title: string, description: string }> = ({ icon, title, description }) => (
+  <div className="p-10 bg-zinc-900/50 rounded-[2.5rem] border border-white/5 hover:border-yellow-400/30 transition-all group">
+    <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-yellow-400 mb-8 group-hover:scale-110 group-hover:bg-yellow-400/10 transition-all">
+      {icon}
+    </div>
+    <h3 className="text-2xl font-black mb-4">{title}</h3>
+    <p className="text-white/40 leading-relaxed font-medium">{description}</p>
+  </div>
+);
+
+const ProcessStep: React.FC<{ number: string; icon: React.ReactNode; title: string; description: React.ReactNode; delay: number; isLast?: boolean }> = ({ number, icon, title, description, delay, isLast }) => (
+  <motion.div 
+    initial={{ opacity: 0, scale: 0.9 }}
+    whileInView={{ opacity: 1, scale: 1 }}
+    viewport={{ once: true }}
+    transition={{ delay, duration: 0.5 }}
+    className="relative flex flex-col items-center text-center group"
+  >
+    <div className="relative mb-8">
+      <div className="w-20 h-20 bg-zinc-900 border border-white/10 rounded-3xl flex items-center justify-center text-yellow-400 relative z-10 group-hover:border-yellow-400/50 transition-colors duration-500">
+        {icon}
+      </div>
+      <div className="absolute -top-4 -right-4 w-10 h-10 bg-yellow-400 text-black rounded-full flex items-center justify-center font-black text-xs z-20 shadow-xl">
+        {number}
+      </div>
+      <div className="absolute inset-0 bg-yellow-400/20 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity rounded-full"></div>
+    </div>
+    <h3 className="text-2xl font-black mb-4 group-hover:text-yellow-400 transition-colors">{title}</h3>
+    <p className="text-white/40 font-medium leading-relaxed max-w-xs">{description}</p>
+    
+    {!isLast && (
+      <div className="md:hidden mt-8 text-yellow-400/20">
+        <ChevronRight className="w-8 h-8 rotate-90" />
+      </div>
+    )}
+  </motion.div>
+);
+
+const CategoryCard: React.FC<{ icon: React.ReactNode; title: string; items: { label: string; detail: string }[] }> = ({ icon, title, items }) => (
+  <motion.div 
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    className="p-8 bg-zinc-900/40 rounded-[2.5rem] border border-white/5 hover:bg-zinc-800/40 transition-colors"
+  >
+    <div className="flex items-center gap-4 mb-8">
+      <div className="w-12 h-12 bg-yellow-400/10 rounded-xl flex items-center justify-center">
+        {icon}
+      </div>
+      <h3 className="text-xl font-black">{title}</h3>
+    </div>
+    <ul className="space-y-6">
+      {items.map((item, i) => (
+        <li key={i} className="group">
+          <div className="flex items-start gap-3">
+            <div className="mt-1.5 min-w-[6px] h-[6px] rounded-full bg-yellow-400" />
+            <div>
+              <p className="font-bold text-sm mb-1 group-hover:text-yellow-400 transition-colors">{item.label}</p>
+              <p className="text-xs text-white/40 leading-relaxed">{item.detail}</p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </motion.div>
+);
+
+export default Home;
